@@ -156,10 +156,10 @@ button,.box{touch-action:manipulation;-webkit-tap-highlight-color:transparent;us
   #status{font-size:15px;min-height:0;padding:7px 18px}
   #stage{display:flex;flex-direction:column;gap:8px}
   /* values: one compact 4-column board (blue lows | red highs) */
-  #stage > .board{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,auto);gap:4px 6px;width:100%}
+  #stage > .board{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,6),auto);gap:4px 6px;width:100%}
   #stage{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   #boardL{order:1}#boardR{order:2}#center{order:3;grid-column:1/-1}
-  .board{grid-template-rows:repeat(6,auto)}
+  .board{grid-template-rows:repeat(var(--rows,6),auto)}
   #boardL,#boardR{grid-template-columns:1fr 1fr}
   .cell{padding:3px 4px;font-size:12px;min-height:25px}
   .cell span:first-child{display:none}
@@ -363,8 +363,8 @@ var DEFAULT_CFG = {
   shuffle: true,              // randomise which box number holds what
 
   // ---- Pool mode ----
-  neilCount: 8,
-  noNeilCount: 14,
+  neilCount: 16,
+  noNeilCount: 6,
 
   // Optional captions, keyed by file path (shown on the reveal). Anything not listed has no caption.
   captions: {
@@ -486,6 +486,7 @@ function buildItems(){
 }
 function schedule(n){ // boxes to open each round, after choosing own
   let left = n-2, s = [5,4,3,2,1], out = [];
+  if (n > 24){ let k = 1; while (k*(k+1)/2 < left) k++; s = Array.from({length:k},(_,i)=>k-i); }  // big boards: fewer, bigger rounds
   for (const x of s){ if (left<=0) break; out.push(Math.min(x,left)); left -= out[out.length-1]; }
   while (left>0){ out.push(1); left--; }
   return out;
@@ -514,6 +515,7 @@ function render(){
   // boards
   const sorted = [...G.items].sort((a,b)=>a.points-b.points), half = Math.ceil(sorted.length/2);
   const cells = list => list.map(it=>`<div class="cell ${it.open?"gone":""}"><span>${it.neil?"NEIL":"NO NEIL"}</span><span>${cellMoney(it.points)}</span></div>`).join("");
+  ["boardL","boardR"].forEach(i=>$(i).style.setProperty("--rows",Math.ceil(half/2)));
   $("boardL").innerHTML = cells(sorted.slice(0,half));
   $("boardR").innerHTML = cells(sorted.slice(half));
 }
