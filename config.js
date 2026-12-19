@@ -23,8 +23,8 @@ window.NEIL_CONFIG = {
   shuffle: true,              // randomise which box number holds what
 
   // ---- Pool mode ----
-  neilCount: 16,
-  noNeilCount: 6,
+  neilCount: 14,
+  noNeilCount: 8,
 
   // Optional captions, keyed by file path (shown on the reveal). Anything not listed has no caption.
   captions: {
