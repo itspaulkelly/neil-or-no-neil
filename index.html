@@ -93,6 +93,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #mybox .box::before{background:linear-gradient(180deg,#8fb4ff,#4a80ff 40%,#2455e8)}
 #mybox .box:hover{transform:none}
 
+/* post-game review */
+.box.rv-neil .plate{background:linear-gradient(180deg,#7dffa8,#16a34a)}
+.box.rv-no .plate{background:linear-gradient(180deg,#ff9a9a,#c81e1e)}
+#mybox.review .box{cursor:pointer}
 /* overlays */
 .overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;
   background:radial-gradient(circle at 50% 40%,rgba(20,20,60,.88),rgba(0,0,5,.96));backdrop-filter:blur(5px)}
@@ -286,6 +290,7 @@ button,.box{touch-action:manipulation;-webkit-tap-highlight-color:transparent;us
     <div id="center">
       <div id="mybox"><div class="lbl">Your box</div><div class="box mine" id="myboxEl"></div></div>
       <div id="boxes"></div>
+      <button class="btn" id="again-bar" style="display:none;margin:14px auto 0">Play again</button>
     </div>
     <div class="board" id="boardR"></div>
   </div>
@@ -377,6 +382,10 @@ var DEFAULT_CFG = {
     "media/noneil/darth-vader.jpg": "Darth Vader",
     "media/noneil/top-hat-guitarist.jpg": "Top hat guitarist",
     "media/noneil/paper-lady.jpg": "Paper lady",
+    "media/noneil/black-and-white-band.jpg": "Black and white band",
+    "media/noneil/stella-artois.jpg": "Stella Artois",
+    "media/noneil/lego-r2-d2.jpg": "LEGO R2-D2",
+    "media/noneil/shed-seven.jpg": "Shed Seven",
   },
 
   // Captions for No Neil boxes that have no photo (picked at random)
@@ -513,22 +522,35 @@ function render(){
   // boxes
   $("boxes").innerHTML = "";
   G.items.forEach(it=>{
-    const b = document.createElement("button"); b.className = "box"+(it.open||it.n===G.mine?" opened":""); b.innerHTML = `<span class="plate">${it.n}</span>`;
-    b.disabled = it.open || it.n===G.mine || !["pick","open"].includes(G.phase);
+    const b = document.createElement("button"); const end = G.phase==="end";
+    b.className = "box"+(end ? " rv-"+(it.neil?"neil":"no")+(it.n===G.mine?" opened":"") : (it.open||it.n===G.mine?" opened":"")); b.innerHTML = `<span class="plate">${it.n}</span>`;
+    b.disabled = end ? it.n===G.mine : (it.open || it.n===G.mine || !["pick","open"].includes(G.phase));
     b.onclick = () => clickBox(it,b);
     $("boxes").appendChild(b);
   });
   $("mybox").classList.toggle("show", G.mine!=null);
+  $("again-bar").style.display = G.phase==="end" ? "block" : "none";
+  $("mybox").classList.toggle("review", G.phase==="end");
   if (G.mine!=null) $("myboxEl").innerHTML = `<span class="plate">${G.mine}</span>`;
   // boards
   const sorted = [...G.items].sort((a,b)=>a.points-b.points), half = Math.ceil(sorted.length/2);
-  const cells = list => list.map(it=>`<div class="cell ${it.open?"gone":""}"><span>${it.neil?"NEIL":"NO NEIL"}</span><span>${cellMoney(it.points)}</span></div>`).join("");
+  const cells = list => list.map(it=>`<div class="cell ${it.open&&G.phase!=="end"?"gone":""}"><span>${it.neil?"NEIL":"NO NEIL"}</span><span>${cellMoney(it.points)}</span></div>`).join("");
   ["boardL","boardR"].forEach(i=>$(i).style.setProperty("--rows",Math.ceil(half/2)));
   $("boardL").innerHTML = cells(sorted.slice(0,half));
   $("boardR").innerHTML = cells(sorted.slice(half));
 }
 
+function reviewBox(it){
+  sfx.pick();
+  showReveal(it, "r", () => {
+    const o = $("ov-reveal"); o.classList.toggle("neil",it.neil); o.classList.toggle("no",!it.neil);
+    $("r-next").textContent = "Back to the board"; o.classList.add("show");
+  });
+}
+$("myboxEl").onclick = () => { if (G && G.phase==="end") reviewBox(G.items.find(i=>i.n===G.mine)); };
+$("again-bar").onclick = () => toIntro();
 function clickBox(it,el){
+  if (G.phase==="end"){ if (Date.now() < (window._rvLock||0)) return; reviewBox(it); return; }
   if (G.phase==="pick"){
     G.mine = it.n; sfx.pick(); startRound(); render();
   } else if (G.phase==="open"){
@@ -546,6 +568,7 @@ function openBox(it,el){
     render(); sfx[it.neil?"neil":"no"](); buzz(it.neil?[60,40,60]:200);
     showReveal(it, "r", () => {
       const o = $("ov-reveal"); o.classList.toggle("neil",it.neil); o.classList.toggle("no",!it.neil);
+      $("r-next").textContent = "Continue";
       if (it.neil) confetti(60);
       o.classList.add("show");
     });
@@ -571,6 +594,8 @@ function showReveal(it, p, show){
 }
 $("r-next").onclick = () => {
   $("ov-reveal").classList.remove("show"); $("r-media").innerHTML = "";
+  if (G.phase==="end"){ return; }
+  $("r-next").textContent = "Continue";
   if (G.toOpen>0){
     G.phase = "open"; setStatus(`Round ${G.round+1}: open <b>${G.toOpen}</b> more box${G.toOpen>1?"es":""}.`);
   } else if (others().length===1){ finalStage(); }
@@ -609,7 +634,7 @@ $("s-swap").onclick = () => { $("ov-swap").classList.remove("show"); const o = o
 
 /* ---------- end ---------- */
 function endGame(how){
-  G.phase = "end"; const mine = G.items.find(i=>i.n===G.mine);
+  G.phase = "ending"; const mine = G.items.find(i=>i.n===G.mine);
   const finalVal = how==="deal" ? G.dealt : mine.points;
   $("e-top").innerHTML = how==="deal" ? `${esc(G.name)} said <b style="color:var(--neil)">“Neil!”</b> and took the deal.<br>Their box ${mine.n} held…`
                                       : `${esc(G.name)} ${how==="swap"?"swapped to":"kept"} box ${mine.n}. Inside is…`;
@@ -618,14 +643,15 @@ function endGame(how){
   let sub = "";
   if (how==="deal") sub = G.dealt >= mine.points ? "Smart deal — the box was worth only "+money(mine.points)+"." : "Ouch — the box was worth "+money(mine.points)+"!";
   $("e-sub").textContent = sub;
-  setTimeout(()=>{ $("ov-end").classList.add("show"); (mine.neil?sfx.win:sfx.no)(); confetti(mine.neil||finalVal>=mine.points?160:40); }, 600);
+  setTimeout(()=>{ G.phase = "end"; render(); $("ov-end").classList.add("show"); (mine.neil?sfx.win:sfx.no)(); confetti(mine.neil||finalVal>=mine.points?160:40); }, 600);
   setStatus(`Game over — <b>${esc(G.name)}</b> takes home <b>${money(finalVal)}</b>`);
-  G.items.forEach(i=>i.open = true); render();
+  render();
 }
-$("e-close").onclick = () => { $("ov-end").classList.remove("show"); $("e-media").innerHTML=""; };
+$("e-close").onclick = () => { $("ov-end").classList.remove("show"); $("e-media").innerHTML="";
+  window._rvLock = Date.now()+600; setStatus("Tap any box to see what was inside"); window.scrollTo({top:0,behavior:"smooth"}); };
 $("e-again").onclick = () => { $("e-media").innerHTML=""; toIntro(); };
 function toIntro(){ ["ov-end","ov-confirm","ov-reveal","ov-bank","ov-swap"].forEach(i=>$(i).classList.remove("show")); $("ov-intro").classList.add("show"); }
-$("restart").onclick = () => { (!G || G.phase==="end" || G.phase==="pick") ? toIntro() : $("ov-confirm").classList.add("show"); };
+$("restart").onclick = () => { (!G || G.phase==="end" || G.phase==="ending" || G.phase==="pick") ? toIntro() : $("ov-confirm").classList.add("show"); };
 $("c-yes").onclick = toIntro;
 $("c-no").onclick = () => $("ov-confirm").classList.remove("show");
 $("i-go").onclick = () => { keepAwake(); $("ov-intro").classList.remove("show"); newGame($("i-name").value.trim()); sfx.pick(); };

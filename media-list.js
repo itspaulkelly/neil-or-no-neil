@@ -24,13 +24,17 @@ window.MEDIA_LIST = {
     "media/neil/neil-22.jpg"
   ],
   "noneil": [
+    "media/noneil/black-and-white-band.jpg",
     "media/noneil/bronze-c-3po.jpg",
     "media/noneil/carling.jpg",
     "media/noneil/darth-vader.jpg",
     "media/noneil/gentleman-jack.jpg",
     "media/noneil/jack-daniels.jpg",
+    "media/noneil/lego-r2-d2.jpg",
     "media/noneil/paper-lady.jpg",
     "media/noneil/pub-dinosaur.jpg",
+    "media/noneil/shed-seven.jpg",
+    "media/noneil/stella-artois.jpg",
     "media/noneil/top-hat-guitarist.jpg"
   ]
 };

@@ -37,6 +37,10 @@ window.NEIL_CONFIG = {
     "media/noneil/darth-vader.jpg": "Darth Vader",
     "media/noneil/top-hat-guitarist.jpg": "Top hat guitarist",
     "media/noneil/paper-lady.jpg": "Paper lady",
+    "media/noneil/black-and-white-band.jpg": "Black and white band",
+    "media/noneil/stella-artois.jpg": "Stella Artois",
+    "media/noneil/lego-r2-d2.jpg": "LEGO R2-D2",
+    "media/noneil/shed-seven.jpg": "Shed Seven",
   },
 
   // Captions for No Neil boxes that have no photo (picked at random)
