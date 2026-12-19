@@ -353,6 +353,7 @@ button,.box{touch-action:manipulation;-webkit-tap-highlight-color:transparent;us
 
 <canvas id="confetti"></canvas>
 <script src="config.js"></script>
+<script src="media-list.js"></script>
 <script>
 // Built-in fallback so the page still works if config.js is missing
 var DEFAULT_CFG = {
@@ -361,18 +362,34 @@ var DEFAULT_CFG = {
   unit: "pts",                // what the banker's offers are in, e.g. "pts", "pints", "£"
   shuffle: true,              // randomise which box number holds what
 
+  // ---- Pool mode ----
+  neilCount: 8,
+  noNeilCount: 14,
+
+  // Optional captions, keyed by file path (shown on the reveal). Anything not listed has no caption.
+  captions: {
+    // "media/neil/beach-1998.jpg": "Beach Neil, 1998",
+  },
+
+  // Captions for No Neil boxes that have no photo (picked at random)
+  noNeilCaptions: [
+    "A sad empty box", "Absolutely no Neil", "Not a Neil in sight", "Wrong box, mate",
+    "Neil's evil twin", "Just a pigeon", "Where's Neil?", "Nope", "Try again",
+    "Neil is on holiday", "Closest thing to Neil: a potato", "Neil's bad side",
+    "Neil? Never heard of him", "Gone for a pint", "Neil's at the bar", "404: Neil not found",
+  ],
+
+  // ---- Manual mode (used only if no pool files are found) ----
   items: [
-    // ---- Neil boxes ----
-    { neil: true,  media: "media/neil-01.jpg", caption: "Neil, young and free" },
-    { neil: true,  media: "media/neil-02.jpg", caption: "That haircut" },
-    { neil: true,  media: "media/neil-03.jpg", caption: "Holiday Neil" },
-    { neil: true,  media: "media/neil-04.mp4", caption: "Neil in action" },
-    { neil: true,  media: "media/neil-05.jpg", caption: "Party Neil" },
-    { neil: true,  media: "media/neil-06.jpg", caption: "Neil, mid-bite" },
-    { neil: true,  media: "media/neil-07.jpg", caption: "Questionable fashion" },
-    { neil: true,  media: "media/neil-08.jpg", caption: "Neil the legend" },
-    // ---- No Neil boxes ----
-    { neil: false, media: "media/noneil-01.jpg", caption: "A sad empty box" },
+    { neil: true,  caption: "Neil, young and free" },
+    { neil: true,  caption: "That haircut" },
+    { neil: true,  caption: "Holiday Neil" },
+    { neil: true,  caption: "Neil in action" },
+    { neil: true,  caption: "Party Neil" },
+    { neil: true,  caption: "Neil, mid-bite" },
+    { neil: true,  caption: "Questionable fashion" },
+    { neil: true,  caption: "Neil the legend" },
+    { neil: false, caption: "A sad empty box" },
     { neil: false, caption: "Absolutely no Neil" },
     { neil: false, caption: "Not a Neil in sight" },
     { neil: false, caption: "Wrong box, mate" },
@@ -388,7 +405,7 @@ var DEFAULT_CFG = {
     { neil: false, caption: "Gone for a pint" },
   ],
 
-  // Optional: custom banker lines (shown randomly with each offer)
+  // Banker lines (shown randomly with each offer)
   bankerLines: [
     "Neil's 50 — time to cash in?",
     "I'm feeling generous. Once.",
@@ -442,12 +459,25 @@ let wl; async function keepAwake(){ try{ wl = await navigator.wakeLock.request("
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && wl) keepAwake(); });
 /* ---------- game state ---------- */
 let G;
+function sample(pool,n){ const a = shuffle([...pool]); return a.slice(0,n); }
+function sourceItems(){
+  const ml = window.MEDIA_LIST || {}, caps = CFG.captions || {};
+  const nPool = CFG.neilPool || ml.neil || [], xPool = CFG.noNeilPool || ml.noneil || [];
+  if (!nPool.length && !xPool.length) return CFG.items.map(i=>({...i}));      // manual mode
+  const nN = CFG.neilCount ?? 8, nX = CFG.noNeilCount ?? 14;
+  const mk = (neil, f) => ({ neil, media: f, caption: f ? (caps[f]||"") : "" });
+  const neils = sample(nPool,nN).map(f=>mk(true,f));
+  while (neils.length < nN) neils.push({neil:true, caption:""});               // not enough photos: placeholder
+  const noCaps = shuffle([...(CFG.noNeilCaptions||["No Neil"])]);
+  const nos = sample(xPool,nX).map(f=>mk(false,f));
+  while (nos.length < nX) nos.push({neil:false, caption:noCaps[nos.length % noCaps.length]});
+  return [...neils,...nos];
+}
 function buildItems(){
-  const raw = CFG.items.map(i=>({...i}));
+  const raw = sourceItems();
   const unset = raw.filter(i=>i.points==null);
   if (unset.length){
     const nNo = unset.filter(i=>!i.neil).length, k = unset.length;
-    // spread values across ladder
     const picks = Array.from({length:k},(_,i)=>LADDER[Math.round(i*(LADDER.length-1)/(k-1||1))]);
     const lows = shuffle(picks.slice(0,nNo)), highs = shuffle(picks.slice(nNo));
     unset.forEach(i=>{ i.points = i.neil ? highs.pop() : lows.pop(); });
