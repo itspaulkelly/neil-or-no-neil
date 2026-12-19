@@ -7,12 +7,13 @@ Pick a box, open the rest to reveal photos/videos, and answer the Banker with **
 Open `index.html` in a browser, or host the folder on any static host (e.g. GitHub Pages).
 
 ## Photo pool (randomised every game)
-1. Put photos/videos of Neil in `media/neil/` (jpg/png/gif/webp, mp4/webm/mov).
-2. Optional: put decoy "No Neil" pictures in `media/noneil/`. Without any, No Neil boxes get a funny caption card.
-3. Run `python3 build-media-list.py` to refresh `media-list.js`.
-4. In `config.js`, set `neilCount` / `noNeilCount` (default 8 + 14 = 22 boxes).
+1. Drop your **original, unoptimised** photos/videos of Neil into `originals/neil/` (and optional decoys into `originals/noneil/`). iPhone `.heic` and `.mov` are fine.
+2. Run `python3 optimize-media.py`. It resizes photos to 1600px JPEGs (auto-rotated), converts videos to 720p MP4, writes them to `media/neil/` and `media/noneil/`, and rebuilds `media-list.js`.
+   Needs `pip install pillow pillow-heif` and `ffmpeg` (for videos). Already-processed files are skipped; `--force` redoes them.
+3. In `config.js`, set `neilCount` / `noNeilCount` (default 8 + 14 = 22 boxes).
 
 Each new game picks a fresh random subset from the pool, so a pool bigger than `neilCount` gives a different game every time.
-Add optional captions in `config.js` under `captions`, keyed by file path.
+Add optional captions in `config.js` under `captions`, keyed by file path (e.g. `"media/neil/IMG_1234.jpg": "Beach Neil"`).
 
-Tips: keep videos short (<20s) and photos under ~1.5MB so the game stays snappy on phones.
+`originals/` is git-ignored so big files never get committed; only the optimised copies in `media/` are.
+If you already have optimised files, put them straight into `media/neil/` and run `python3 build-media-list.py`.
