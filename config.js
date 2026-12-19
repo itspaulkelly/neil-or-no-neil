@@ -30,7 +30,7 @@ window.NEIL_CONFIG = {
   captions: {
     // "media/neil/beach-1998.jpg": "Beach Neil, 1998",
     "media/neil/neil-06.jpg": "Neil - as sculpted on Lynne's hen do",
-    "media/noneil/carling.jpg": "A can of Carling",
+    "media/noneil/carling.jpg": "A can of piss",
     "media/noneil/pub-dinosaur.jpg": "WTF? Neil does not remember this",
     "media/noneil/jack-daniels.jpg": "JD",
     "media/noneil/bronze-c-3po.jpg": "A very rare Lego Bronze C-3PO. But not Neil",
