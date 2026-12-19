@@ -57,8 +57,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
   clip-path:var(--hex);filter:drop-shadow(0 0 5px rgba(80,150,255,.6))}
 .cell::before{content:"";position:absolute;inset:3px;background:linear-gradient(180deg,#10121c,#04050a);clip-path:var(--hex);z-index:-1}
 .cell span:first-child{font-weight:700;font-size:.55em;letter-spacing:.12em;opacity:.8;white-space:nowrap}
-#boardL .cell{background:linear-gradient(135deg,#34c3ff,var(--nblue) 50%,var(--nblue2))}
-#boardR .cell{background:linear-gradient(135deg,#ff6a3b,var(--nred) 50%,#b3001e);filter:drop-shadow(0 0 5px rgba(255,60,60,.6))}
+/* colour by type: No Neil = blue, Neil = red (whichever column they sit in) */
+.cell.nn{background:linear-gradient(135deg,#34c3ff,var(--nblue) 50%,var(--nblue2))}
+.cell.ne{background:linear-gradient(135deg,#ff6a3b,var(--nred) 50%,#b3001e);filter:drop-shadow(0 0 5px rgba(255,60,60,.6))}
 .cell.gone{opacity:.14;filter:none;transform:scale(.95)}
 .cell.gone span:last-child{text-decoration:line-through}
 
@@ -535,7 +536,7 @@ function render(){
   if (G.mine!=null) $("myboxEl").innerHTML = `<span class="plate">${G.mine}</span>`;
   // boards
   const sorted = [...G.items].sort((a,b)=>a.points-b.points), half = Math.ceil(sorted.length/2);
-  const cells = list => list.map(it=>`<div class="cell ${it.open&&G.phase!=="end"?"gone":""}"><span>${it.neil?"NEIL":"NO NEIL"}</span><span>${cellMoney(it.points)}</span></div>`).join("");
+  const cells = list => list.map(it=>`<div class="cell ${it.neil?"ne":"nn"} ${it.open&&G.phase!=="end"?"gone":""}"><span>${it.neil?"NEIL":"NO NEIL"}</span><span>${cellMoney(it.points)}</span></div>`).join("");
   ["boardL","boardR"].forEach(i=>$(i).style.setProperty("--rows",Math.ceil(half/2)));
   $("boardL").innerHTML = cells(sorted.slice(0,half));
   $("boardR").innerHTML = cells(sorted.slice(half));
