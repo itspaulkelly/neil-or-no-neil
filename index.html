@@ -576,12 +576,20 @@ function openBox(it,el){
     });
   }, el?480:0);
 }
+// Phones/small screens (or data-saver) get media/<kind>/small/<file>; bigger screens get the full-size file.
+function useSmall(){ try{ return matchMedia("(max-width: 900px)").matches || !!(navigator.connection && navigator.connection.saveData); }catch(e){ return false; } }
+const srcFor = p => useSmall() ? p.replace(/([^\/]+)$/, "small/$1") : p;
+window.fb = (el, neil) => {                       // small version missing? try the full one, then a placeholder
+  const full = el.dataset.full;
+  if (full && el.getAttribute("src") !== full) { el.src = full; return; }
+  el.replaceWith(ph(neil));
+};
 function mediaHTML(it){
   if (it.media){
-    const src = esc(it.media);
+    const full = esc(it.media), src = esc(srcFor(it.media));
     return isVideo(it.media)
-      ? `<video src="${src}" controls autoplay playsinline loop onerror="this.replaceWith(ph(${it.neil}))"></video>`
-      : `<img src="${src}" alt="" onerror="this.replaceWith(ph(${it.neil}))">`;
+      ? `<video src="${src}" data-full="${full}" controls autoplay playsinline loop onerror="fb(this,${it.neil})"></video>`
+      : `<img src="${src}" data-full="${full}" alt="" onerror="fb(this,${it.neil})">`;
   }
   return ph(it.neil).outerHTML;
 }
