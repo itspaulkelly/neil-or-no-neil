@@ -29,6 +29,7 @@ window.NEIL_CONFIG = {
   // Optional captions, keyed by file path (shown on the reveal). Anything not listed has no caption.
   captions: {
     // "media/neil/beach-1998.jpg": "Beach Neil, 1998",
+    "media/neil/neil-06.jpg": "Neil - as sculpted on Lynne's hen do",
     "media/noneil/carling.jpg": "A can of Carling",
     "media/noneil/pub-dinosaur.jpg": "WTF? Neil does not remember this",
     "media/noneil/jack-daniels.jpg": "JD",
