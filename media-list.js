@@ -22,5 +22,14 @@ window.MEDIA_LIST = {
     "media/neil/neil-20.jpg",
     "media/neil/neil-21-fingers.mp4"
   ],
-  "noneil": []
+  "noneil": [
+    "media/noneil/bronze-c-3po.jpg",
+    "media/noneil/carling.jpg",
+    "media/noneil/darth-vader.jpg",
+    "media/noneil/gentleman-jack.jpg",
+    "media/noneil/jack-daniels.jpg",
+    "media/noneil/paper-lady.jpg",
+    "media/noneil/pub-dinosaur.jpg",
+    "media/noneil/top-hat-guitarist.jpg"
+  ]
 };
