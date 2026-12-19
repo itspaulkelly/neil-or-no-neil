@@ -20,7 +20,8 @@ window.MEDIA_LIST = {
     "media/neil/neil-18.jpg",
     "media/neil/neil-19.jpg",
     "media/neil/neil-20.jpg",
-    "media/neil/neil-21-fingers.mp4"
+    "media/neil/neil-21-fingers.mp4",
+    "media/neil/neil-22.jpg"
   ],
   "noneil": [
     "media/noneil/bronze-c-3po.jpg",
