@@ -19,7 +19,7 @@
 window.NEIL_CONFIG = {
   title: "Neil or No Neil",
   subtitle: "Neil's 50th Birthday Special",
-  unit: "pts",                // what the banker's offers are in, e.g. "pts", "pints", "£"
+  unit: "£",                  // what the values and Banker's offers are in, e.g. "£", "$", "pts"
   shuffle: true,              // randomise which box number holds what
 
   // ---- Pool mode ----
