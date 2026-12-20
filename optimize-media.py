@@ -21,7 +21,9 @@ Pillow is not installed. One-time setup (a virtual environment is safest on a Ma
 
     python3 -m venv .venv
     source .venv/bin/activate
-    pip install pillow pillow-heif
+    python -m pip install --upgrade pip      # an old pip tries to compile Pillow and fails
+    pip install pillow
+    pip install pillow-heif                  # optional: only for iPhone .heic photos
 
 (For videos also: brew install ffmpeg)  Then run this script again.
 """)
