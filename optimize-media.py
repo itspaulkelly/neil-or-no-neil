@@ -13,7 +13,18 @@ Already-processed files are skipped; use --force to redo everything.
 Images are never enlarged: a small original gives the same file in both sizes.
 """
 import subprocess, shutil, sys, pathlib
-from PIL import Image, ImageOps
+try:
+    from PIL import Image, ImageOps
+except ImportError:
+    sys.exit("""
+Pillow is not installed. One-time setup (a virtual environment is safest on a Mac):
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install pillow pillow-heif
+
+(For videos also: brew install ffmpeg)  Then run this script again.
+""")
 try:
     import pillow_heif; pillow_heif.register_heif_opener()
 except ImportError:
