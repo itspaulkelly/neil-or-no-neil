@@ -1,5 +1,6 @@
 window.MEDIA_LIST = {
   "neil": [
+    "media/neil/nei-28.jpg",
     "media/neil/neil-01.jpg",
     "media/neil/neil-02.jpg",
     "media/neil/neil-03.jpg",
@@ -21,7 +22,32 @@ window.MEDIA_LIST = {
     "media/neil/neil-19.jpg",
     "media/neil/neil-20.jpg",
     "media/neil/neil-21-fingers.mp4",
-    "media/neil/neil-22.jpg"
+    "media/neil/neil-22.jpg",
+    "media/neil/neil-23.jpg",
+    "media/neil/neil-24.jpg",
+    "media/neil/neil-25.jpg",
+    "media/neil/neil-26.jpg",
+    "media/neil/neil-27.jpg",
+    "media/neil/neil-29.jpg",
+    "media/neil/neil-30.jpg",
+    "media/neil/neil-31.jpg",
+    "media/neil/neil-32.jpg",
+    "media/neil/neil-33.jpg",
+    "media/neil/neil-34.jpg",
+    "media/neil/neil-35.jpg",
+    "media/neil/neil-36.jpg",
+    "media/neil/neil-37.jpg",
+    "media/neil/neil-38.jpg",
+    "media/neil/neil-39.jpg",
+    "media/neil/neil-40.jpg",
+    "media/neil/neil-41.jpg",
+    "media/neil/neil-42.jpg",
+    "media/neil/neil-43.jpg",
+    "media/neil/neil-44.jpg",
+    "media/neil/neil-45.jpg",
+    "media/neil/neil-46.jpg",
+    "media/neil/neil-47.jpg",
+    "media/neil/neil-48.jpg"
   ],
   "noneil": [
     "media/noneil/black-and-white-band.jpg",
@@ -33,6 +59,7 @@ window.MEDIA_LIST = {
     "media/noneil/lego-r2-d2.jpg",
     "media/noneil/paper-lady.jpg",
     "media/noneil/pub-dinosaur.jpg",
+    "media/noneil/sarlacc-pit-monster.jpg",
     "media/noneil/shed-seven.jpg",
     "media/noneil/stella-artois.jpg",
     "media/noneil/top-hat-guitarist.jpg"

@@ -37,11 +37,12 @@ window.NEIL_CONFIG = {
     "media/noneil/gentleman-jack.jpg": "Gentleman Jack",
     "media/noneil/darth-vader.jpg": "Darth Vader",
     "media/noneil/top-hat-guitarist.jpg": "Slash",
-    "media/noneil/paper-lady.jpg": "A very sexy lady",
+    "media/noneil/paper-lady.jpg": "James' fit lady",
     "media/noneil/black-and-white-band.jpg": "The Longcut",
     "media/noneil/stella-artois.jpg": "A can of Stella",
     "media/noneil/lego-r2-d2.jpg": "LEGO R2-D2",
     "media/noneil/shed-seven.jpg": "Shed Seven",
+    "media/noneil/sarlacc-pit-monster.jpg": "Sarlacc Pit Monster",
   },
 
   // Captions for No Neil boxes that have no photo (picked at random)
